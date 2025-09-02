@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shade On Sale</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      padding: 0;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1f1c2c, #928DAB);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 40px 20px;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+
+    form {
+      backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      margin-top: 20px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="file"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 1rem;
+      margin-top: 4px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="file"]:focus {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    ::placeholder {
+      color: #ddd;
+    }
+
+    button {
+      margin-top: 30px;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #00c9ff, #92fe9d);
+      color: #000;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+    }
+
+    #successMessage {
+      display: none;
+      margin-top: 25px;
+      color: #00ffb3;
+      font-weight: bold;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .note {
+      margin-top: 35px;
+      font-size: 0.95rem;
+      color: #ddd;
+      text-align: center;
+      max-width: 500px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>Shade On Sale</h1>
+
+  <form id="investmentForm">
+    <label for="amount">Amount Invested ($)</label>
+    <input type="number" id="amount" name="amount" placeholder="e.g. 150" required />
+
+    <label for="fullname">Full Name</label>
+    <input type="text" id="fullname" name="fullname" placeholder="e.g. John Doe" required />
+
+    <label for="binanceId">Binance Registered No</label>
+    <input type="text" id="binanceId" name="binanceId" placeholder="e.g. 12345678" required />
+
+    <label for="proof">Investment Proof (image)</label>
+    <input type="file" id="proof" name="proof" accept="image/*" required />
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="successMessage">✅ Successfully submitted!</div>
+
+  <div class="note">
+    <strong>Note:</strong> The presale amount will be sent to your Binance account.
+  </div>
+
+  <script>
+    document.getElementById('investmentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Simülasyon: Veriler işlenmiş gibi göster
+      document.getElementById('successMessage').style.display = 'block';
+
+      // Formu temizle
+      this.reset();
+
+      // Başarı mesajını birkaç saniye sonra otomatik gizlemek istersen:
+      // setTimeout(() => {
+      //   document.getElementById('successMessage').style.display = 'none';
+      // }, 5000);
+    });
+  </script>
+
+</body>
+</html>
